@@ -521,3 +521,16 @@
     }, { once: true });
   });
 })();
+
+// AUTO OPEN ADMISSION POPUP AFTER 4 SECONDS
+window.addEventListener('load', () => {
+    const admissionModal = document.getElementById('admission-modal');
+
+    if (!admissionModal) return;
+
+    setTimeout(() => {
+        if (!admissionModal.classList.contains('active')) {
+            openModalWithCourse();
+        }
+    }, 4000);
+});

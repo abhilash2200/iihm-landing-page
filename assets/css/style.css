@@ -2832,13 +2832,17 @@ main {
   main {
     padding: 0.4rem;
   }
-
+.cta-btn-outline{
+  padding:0px !important;
+}
   .top-announcement-bar {
     padding: 0.5rem 0.9rem;
     gap: 0.6rem;
-    justify-content: space-between;
+    justify-content: center;
   }
-
+  .why-choose-section{
+    margin-bottom:30px;
+  }
   .top-bar-mail {
     display: none;
   }
@@ -3195,4 +3199,8 @@ main {
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
+  .top-badge-pulse{
+    display:none !important;
+  }
+  
 }
