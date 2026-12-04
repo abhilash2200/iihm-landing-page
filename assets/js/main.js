@@ -547,47 +547,87 @@ onPageReady(() => {
 })();
 
 
+  
   document.addEventListener("DOMContentLoaded", function () {
-    const wrapper = document.getElementById("courseDropdown");
-    const trigger = wrapper.querySelector(".classic-select-trigger");
-    const selectedText = wrapper.querySelector(".classic-selected-text");
-    const options = wrapper.querySelectorAll(".classic-option");
-    const hiddenSelect = document.getElementById("hero-course");
+    const wrappers = document.querySelectorAll(".classic-select-wrapper");
 
-    trigger.addEventListener("click", function (e) {
-      e.stopPropagation();
-      const isOpen = wrapper.classList.toggle("is-open");
-      trigger.setAttribute("aria-expanded", isOpen);
-    });
+    wrappers.forEach(function (wrapper) {
+      const trigger = wrapper.querySelector(".classic-select-trigger");
+      const selectedText = wrapper.querySelector(".classic-selected-text");
+      const options = wrapper.querySelectorAll(".classic-option");
 
-    options.forEach(function (option) {
-      option.addEventListener("click", function () {
-        const value = this.getAttribute("data-value");
+      // Isi field/wrapper ke andar ka hidden select ya <select name="course"> dhoondhega
+      const parentField =
+        wrapper.closest(".modal-input-field, .glass-input-group") ||
+        wrapper.parentElement;
+      const hiddenSelect = parentField
+        ? parentField.querySelector("select.sr-only-select, select")
+        : null;
 
-        selectedText.textContent = value;
-        options.forEach(function (opt) {
-          opt.classList.remove("is-selected");
-          opt.removeAttribute("aria-selected");
+      if (!trigger || !selectedText) return;
+
+      // Open / Close toggle
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+
+        // Baaki sab open dropdowns band karein
+        wrappers.forEach(function (otherWrapper) {
+          if (otherWrapper !== wrapper) {
+            otherWrapper.classList.remove("is-open");
+            const otherTrigger = otherWrapper.querySelector(".classic-select-trigger");
+            if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+          }
         });
 
-        this.classList.add("is-selected");
-        this.setAttribute("aria-selected", "true");
+        const isOpen = wrapper.classList.toggle("is-open");
+        trigger.setAttribute("aria-expanded", isOpen);
+      });
 
-        hiddenSelect.value = value;
-        hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      // Option click
+      options.forEach(function (option) {
+        option.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const value = this.getAttribute("data-value");
 
-        wrapper.classList.remove("is-open");
-        trigger.setAttribute("aria-expanded", "false");
+          selectedText.textContent = value;
+
+          options.forEach(function (opt) {
+            opt.classList.remove("is-selected");
+            opt.removeAttribute("aria-selected");
+          });
+
+          this.classList.add("is-selected");
+          this.setAttribute("aria-selected", "true");
+
+          if (hiddenSelect) {
+            hiddenSelect.value = value;
+            hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+
+          wrapper.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Bahar click karne par band ho
+      document.addEventListener("click", function (e) {
+        if (!wrapper.contains(e.target)) {
+          wrapper.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
       });
     });
-
-    document.addEventListener("click", function (e) {
-      if (!wrapper.contains(e.target)) {
-        wrapper.classList.remove("is-open");
-        trigger.setAttribute("aria-expanded", "false");
-      }
-    });
   });
+
+
+
+
+
+
+
+  
+ 
+
 
 
 

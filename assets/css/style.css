@@ -2752,7 +2752,7 @@ main {
 }
 
 .mobile-nav-links a {
-  font-size: 1.75rem;
+    font-size: 22px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.02em;
@@ -3454,5 +3454,13 @@ main {
   .classic-option {
     font-size: 12.5px;
     padding: 5px 8px 5px 16px;
+  }
+  .modal-input, .modal-select, .modal-textarea {
+    width: 100%;
+    padding: 8px 1rem;
+    font-size: 12px;
+  }
+  .modal-panel {
+  max-height: 100vh;
   }
 }

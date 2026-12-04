@@ -214,7 +214,7 @@
   <label class="glass-label" for="hero-course-btn">Programme *</label>
 
   <!-- Hidden select taaki form submission me exact wahi value jaye -->
-  <select id="hero-course" name="course" class="sr-only-select" required tabindex="-1" aria-hidden="true">
+  <select name="course" class="sr-only-select hero-course" required tabindex="-1" aria-hidden="true">
     <option value="Bachelor in Hotel Management">Bachelor in Hotel Management</option>
     <option value="Bachelor in Hospitality Management" selected>Bachelor in Hospitality Management</option>
     <option value="Bachelor in Culinary Management">Bachelor in Culinary Management</option>
@@ -1685,43 +1685,65 @@
 
       <form id="portal-modal-form" class="modal-form-fields">
         <div class="modal-input-field">
-          <label class="modal-label" for="modal-name">Full Name *</label>
+         
           <input type="text" id="modal-name" name="name" class="modal-input" placeholder="Your full name"
             autocomplete="name" required>
         </div>
 
         <div class="modal-input-field">
-          <label class="modal-label" for="modal-phone">Phone / WhatsApp *</label>
+          
           <input type="tel" id="modal-phone" name="phone" class="modal-input" placeholder="+91 98765 43210"
             inputmode="tel" autocomplete="tel" required>
         </div>
 
         <div class="modal-input-field">
-          <label class="modal-label" for="modal-email">Email Address *</label>
+          
           <input type="email" id="modal-email" name="email" class="modal-input" placeholder="yourname@email.com"
             inputmode="email" autocomplete="email" required>
         </div>
 
         <div class="modal-input-field">
-          <label class="modal-label" for="modal-course-select">Select Course *</label>
-          <select id="modal-course-select" name="course" class="modal-select" required>
-            <optgroup label="Bachelor Degree Programs">
-              <option value="Bachelor in Hotel Management">Bachelor in Hotel Management</option>
-              <option value="Bachelor in Hospitality Management" selected>Bachelor in Hospitality Management</option>
-              <option value="Bachelor in Culinary Management">Bachelor in Culinary Management</option>
-            </optgroup>
-            <optgroup label="Masters &amp; MBA Programs">
-              <option value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</option>
-              <option value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management</option>
-              <option value="Masters in Culinary Management">Masters in Culinary Management</option>
-            </optgroup>
-            <optgroup label="Diploma Programs">
-              <option value="Diploma in Hotel Management">Diploma in Hotel Management</option>
-              <option value="Diploma in Hospitality Management">Diploma in Hospitality Management</option>
-              <option value="Diploma in Culinary Management">Diploma in Culinary Management</option>
-            </optgroup>
-          </select>
-        </div>
+ 
+
+  <!-- Hidden select taaki form submission me exact wahi value jaye -->
+  <select id="modal-course-select" name="course" class="sr-only-select" required tabindex="-1" aria-hidden="true">
+    <option value="Select Course">Select Course</option>
+    <option value="Bachelor in Hotel Management">Bachelor in Hotel Management</option>
+    <option value="Bachelor in Hospitality Management" selected>Bachelor in Hospitality Management</option>
+    <option value="Bachelor in Culinary Management">Bachelor in Culinary Management</option>
+    <option value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</option>
+    <option value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management</option>
+    <option value="Masters in Culinary Management">Masters in Culinary Management</option>
+    <option value="Diploma in Hotel Management">Diploma in Hotel Management</option>
+    <option value="Diploma in Hospitality Management">Diploma in Hospitality Management</option>
+    <option value="Diploma in Culinary Management">Diploma in Culinary Management</option>
+  </select>
+
+  <!-- Classic Dropdown Menu -->
+  <div class="classic-select-wrapper" id="modalCourseDropdown">
+    <button type="button" id="modal-course-btn" class="classic-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <span class="classic-selected-text">Bachelor in Hospitality Management</span>
+      <span class="classic-caret" aria-hidden="true">&#9662;</span>
+    </button>
+
+    <div class="classic-select-menu" role="listbox">
+      <div class="classic-optgroup">Bachelor Degree Programs</div>
+      <div class="classic-option" role="option" data-value="Bachelor in Hotel Management">Bachelor in Hotel Management</div>
+      <div class="classic-option is-selected" role="option" data-value="Bachelor in Hospitality Management" aria-selected="true">Bachelor in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Bachelor in Culinary Management">Bachelor in Culinary Management</div>
+
+      <div class="classic-optgroup">Masters &amp; MBA Programs</div>
+      <div class="classic-option" role="option" data-value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</div>
+      <div class="classic-option" role="option" data-value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Masters in Culinary Management">Masters in Culinary Management</div>
+
+      <div class="classic-optgroup">Diploma Programs</div>
+      <div class="classic-option" role="option" data-value="Diploma in Hotel Management">Diploma in Hotel Management</div>
+      <div class="classic-option" role="option" data-value="Diploma in Hospitality Management">Diploma in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Diploma in Culinary Management">Diploma in Culinary Management</div>
+    </div>
+  </div>
+</div>
 
         <div class="modal-input-field">
           <label class="modal-label" for="modal-msg">Questions / Message</label>
@@ -1803,9 +1825,8 @@
     </nav>
 
     <div>
-      <button class="cta-btn-gold open-modal-btn mobile-menu-cta" type="button">
-        <span>Apply Online 2027-28</span>
-      </button>
+     
+      
       <div class="mobile-menu-helpline">
         Helpline: +91 90514 75838
       </div>
