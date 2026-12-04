@@ -2859,10 +2859,11 @@ main {
 
   .site-header {
     padding: 0.85rem 0.9rem;
-   
-   
-   
-  }
+   }
+   .hero-cta-row .cta-btn-gold, .hero-cta-row .cta-btn-outline {
+    padding:10px !important;
+    font-size: 12px;
+   }
 
   .header-logo-img {
     height: 2.4rem;
@@ -2901,7 +2902,9 @@ main {
     grid-template-columns: 1fr 1fr;
     gap: 0.6rem;
   }
-
+.hero-video-trigger{
+  width: 200px;
+}
   .hero-cta-row > * {
     justify-content: center;
     padding: 0.85rem 0.6rem;
