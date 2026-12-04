@@ -285,12 +285,32 @@
     lastFocusedEl = null;
   }
 
-  function openModalWithCourse(courseName = null) {
+  function openModalWithCourse(courseName = null, modalTitle = null) {
+
     if (courseName && modalCourseSelect) {
-      modalCourseSelect.value = courseName;
+        modalCourseSelect.value = courseName;
     }
+
+    const modalHeading = document.getElementById('modal-head');
+
+    if (modalHeading) {
+        modalHeading.textContent = modalTitle || 'Apply Now';
+    }
+
     openOverlay(admissionModal, document.getElementById('modal-name'));
-  }
+}
+
+  // AUTO OPEN ADMISSION POPUP AFTER 4 SECONDS
+onPageReady(() => {
+    setTimeout(() => {
+        if (
+            admissionModal &&
+            !admissionModal.classList.contains('active')
+        ) {
+            openModalWithCourse();
+        }
+    }, 4000);
+});
 
   function closeAdmissionModal() {
     closeOverlay(admissionModal);
@@ -307,10 +327,14 @@
 
   document.querySelectorAll('.open-modal-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModalWithCourse(btn.getAttribute('data-preset'));
+        e.preventDefault();
+
+        const course = btn.getAttribute('data-preset');
+        const title = btn.getAttribute('data-modal-title') || btn.textContent.trim();
+
+        openModalWithCourse(course, title);
     });
-  });
+});
 
   document.getElementById('modal-bg-close')?.addEventListener('click', closeAdmissionModal);
   document.getElementById('modal-x-close')?.addEventListener('click', closeAdmissionModal);
@@ -522,15 +546,4 @@
   });
 })();
 
-// AUTO OPEN ADMISSION POPUP AFTER 4 SECONDS
-window.addEventListener('load', () => {
-    const admissionModal = document.getElementById('admission-modal');
 
-    if (!admissionModal) return;
-
-    setTimeout(() => {
-        if (!admissionModal.classList.contains('active')) {
-            openModalWithCourse();
-        }
-    }, 4000);
-});
