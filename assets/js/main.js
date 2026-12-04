@@ -547,3 +547,47 @@ onPageReady(() => {
 })();
 
 
+  document.addEventListener("DOMContentLoaded", function () {
+    const wrapper = document.getElementById("courseDropdown");
+    const trigger = wrapper.querySelector(".classic-select-trigger");
+    const selectedText = wrapper.querySelector(".classic-selected-text");
+    const options = wrapper.querySelectorAll(".classic-option");
+    const hiddenSelect = document.getElementById("hero-course");
+
+    trigger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const isOpen = wrapper.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", isOpen);
+    });
+
+    options.forEach(function (option) {
+      option.addEventListener("click", function () {
+        const value = this.getAttribute("data-value");
+
+        selectedText.textContent = value;
+        options.forEach(function (opt) {
+          opt.classList.remove("is-selected");
+          opt.removeAttribute("aria-selected");
+        });
+
+        this.classList.add("is-selected");
+        this.setAttribute("aria-selected", "true");
+
+        hiddenSelect.value = value;
+        hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
+
+        wrapper.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!wrapper.contains(e.target)) {
+        wrapper.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+
+

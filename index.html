@@ -210,28 +210,47 @@
                 inputmode="email" autocomplete="email" required>
             </div>
 
-            <div class="glass-input-group">
-              <label class="glass-label" for="hero-course">Programme *</label>
-              <select id="hero-course" name="course" class="glass-select" required>
-                <optgroup label="Bachelor Degree Programs (3 Years)">
-                  <option value="Bachelor in Hotel Management">Bachelor in Hotel Management</option>
-                  <option value="Bachelor in Hospitality Management" selected>Bachelor in Hospitality Management
-                  </option>
-                  <option value="Bachelor in Culinary Management">Bachelor in Culinary Management</option>
-                </optgroup>
-                <optgroup label="Masters &amp; MBA Programs (2 Years)">
-                  <option value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</option>
-                  <option value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management
-                  </option>
-                  <option value="Masters in Culinary Management">Masters in Culinary Management</option>
-                </optgroup>
-                <optgroup label="Diploma Programs (12 / 18 Months)">
-                  <option value="Diploma in Hotel Management">Diploma in Hotel Management</option>
-                  <option value="Diploma in Hospitality Management">Diploma in Hospitality Management</option>
-                  <option value="Diploma in Culinary Management">Diploma in Culinary Management</option>
-                </optgroup>
-              </select>
-            </div>
+           <div class="glass-input-group">
+  <label class="glass-label" for="hero-course-btn">Programme *</label>
+
+  <!-- Hidden select taaki form submission me exact wahi value jaye -->
+  <select id="hero-course" name="course" class="sr-only-select" required tabindex="-1" aria-hidden="true">
+    <option value="Bachelor in Hotel Management">Bachelor in Hotel Management</option>
+    <option value="Bachelor in Hospitality Management" selected>Bachelor in Hospitality Management</option>
+    <option value="Bachelor in Culinary Management">Bachelor in Culinary Management</option>
+    <option value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</option>
+    <option value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management</option>
+    <option value="Masters in Culinary Management">Masters in Culinary Management</option>
+    <option value="Diploma in Hotel Management">Diploma in Hotel Management</option>
+    <option value="Diploma in Hospitality Management">Diploma in Hospitality Management</option>
+    <option value="Diploma in Culinary Management">Diploma in Culinary Management</option>
+  </select>
+
+  <!-- Classic Dropdown Menu -->
+  <div class="classic-select-wrapper" id="courseDropdown">
+    <button type="button" id="hero-course-btn" class="classic-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <span class="classic-selected-text">Bachelor in Hospitality Management</span>
+      <span class="classic-caret" aria-hidden="true">&#9662;</span>
+    </button>
+
+    <div class="classic-select-menu" role="listbox">
+      <div class="classic-optgroup">Bachelor Degree Programs</div>
+      <div class="classic-option" role="option" data-value="Bachelor in Hotel Management">Bachelor in Hotel Management</div>
+      <div class="classic-option is-selected" role="option" data-value="Bachelor in Hospitality Management" aria-selected="true">Bachelor in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Bachelor in Culinary Management">Bachelor in Culinary Management</div>
+
+      <div class="classic-optgroup">Masters &amp; MBA Programs</div>
+      <div class="classic-option" role="option" data-value="Masters / MBA in Hotel Management">Masters / MBA in Hotel Management</div>
+      <div class="classic-option" role="option" data-value="Masters / MBA in Hospitality Management">Masters / MBA in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Masters in Culinary Management">Masters in Culinary Management</div>
+
+      <div class="classic-optgroup">Diploma Programs</div>
+      <div class="classic-option" role="option" data-value="Diploma in Hotel Management">Diploma in Hotel Management</div>
+      <div class="classic-option" role="option" data-value="Diploma in Hospitality Management">Diploma in Hospitality Management</div>
+      <div class="classic-option" role="option" data-value="Diploma in Culinary Management">Diploma in Culinary Management</div>
+    </div>
+  </div>
+</div>
 
             <button type="submit" class="form-submit-btn" id="hero-submit-btn">
               <span>Get Free Counselling</span>
