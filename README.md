@@ -53,4 +53,20 @@ python -m http.server 3000
 npx serve .
 ```
 
-Visit `http://localhost:3000` to view the page.
+Visit `http://localhost:3000` to view v1 (`index.html`), or `http://localhost:3000/index-v2.html` for v2.
+
+## v2 Build (Tailwind CSS v4 CLI + esbuild)
+
+`index-v2.html` loads its compiled Tailwind CSS v4 stylesheet (`assets/css/v2.css`) and bundled deferred script (`assets/js/v2.js`) built from `src/v2/`:
+
+```bash
+npm install
+npm run build:v2
+```
+
+For live watching during development:
+
+```bash
+npm run watch:v2:css
+npm run watch:v2:js
+```

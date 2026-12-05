@@ -1,0 +1,18 @@
+{
+  "name": "iihm-landing-page",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Indian IHM Landing Page with Tailwind CSS v4 CLI (assets/css/v2.css) and bundled JS for v2",
+  "scripts": {
+    "build:v2:css": "tailwindcss -i ./src/v2/css/input.css -o ./assets/css/v2.css --minify",
+    "build:v2:js": "esbuild ./src/v2/js/main.js --bundle --minify --target=es2022 --outfile=./assets/js/v2.js",
+    "build:v2": "npm run build:v2:css && npm run build:v2:js",
+    "watch:v2:css": "tailwindcss -i ./src/v2/css/input.css -o ./assets/css/v2.css --watch",
+    "watch:v2:js": "esbuild ./src/v2/js/main.js --bundle --target=es2022 --outfile=./assets/js/v2.js --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
