@@ -1,5 +1,7 @@
 @import "tailwindcss" source(none);
-@source "../../../index-v2.html";
+@source "../../../index.html";
+@source "../../../thank-you.html";
+@source "../js/main.js";
 
 @theme {
   /* Pure Royal Blue + Crimson Red Palette */
@@ -252,7 +254,8 @@
     display: block;
   }
 
-  .v2-input:user-valid {
+  .v2-input:not(:placeholder-shown):user-valid,
+  select.v2-input:user-valid {
     border-color: var(--color-brand-primary);
   }
 

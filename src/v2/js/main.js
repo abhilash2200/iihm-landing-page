@@ -97,11 +97,17 @@ const portalForm = document.getElementById('portal-modal-form');
 const modalSuccessState = document.getElementById('modal-success-state');
 const modalSubmitBtn = document.getElementById('modal-submit-btn');
 
+const modalSubmitError = document.getElementById('modal-submit-error');
+
 function closeAdmissionModal() {
   closeOverlay(admissionModal);
   setTimeout(() => {
     portalForm?.reset();
     portalForm?.querySelectorAll('.user-invalid-fallback').forEach((el) => el.classList.remove('user-invalid-fallback'));
+    if (modalSubmitError) {
+      modalSubmitError.textContent = '';
+      modalSubmitError.classList.add('hidden');
+    }
     if (portalForm) portalForm.style.display = 'flex';
     modalSuccessState?.classList.remove('active');
     if (modalSubmitBtn) {
@@ -200,11 +206,12 @@ function checkField(el, forceShow = false) {
   if (!el.matches?.('input, select')) return true;
   const val = el.value.trim();
 
-  if (el.name === 'name') {
-    el.setCustomValidity(val && val.length < 2 ? 'Enter at least 2 characters.' : '');
+  if (el.name === 'name' || el.name === 'location') {
+    const trimmed = val.length;
+    el.setCustomValidity((el.value.length > 0 && trimmed < 2) ? 'Enter at least 2 characters.' : '');
   } else if (el.type === 'tel' || el.name === 'phone') {
     const digits = val.replace(/\D/g, '');
-    el.setCustomValidity(val && (digits.length < 10 || digits.length > 15) ? 'Enter a valid 10-digit number.' : '');
+    el.setCustomValidity(val && digits.length !== 10 ? 'Enter a valid 10-digit number.' : '');
   } else if (el.type === 'email' || el.name === 'email') {
     el.setCustomValidity(val && !EMAIL_RE.test(val) ? 'Enter a valid email address.' : '');
   }
@@ -235,8 +242,32 @@ document.addEventListener('change', (e) => {
   if (e.target.matches?.('form select')) checkField(e.target, false);
 });
 
-function bindForm({ form, nameInput, courseInput, submitBtn, labelEl, busyText, successBox, successText, messageFn }) {
-  form?.addEventListener('submit', (e) => {
+const FORM_PROXY_URL = 'leads.php';
+
+function normalizePhone(rawPhone) {
+  return (rawPhone || '').replace(/\D/g, '');
+}
+
+function getAttribution() {
+  const search = new URLSearchParams(window.location.search);
+  const param = (key) => search.get(key)?.trim() || '';
+  return {
+    utm_source: param('utm_source'),
+    utm_medium: param('utm_medium'),
+    utm_campaign: param('utm_campaign'),
+    utm_term: param('utm_term'),
+    utm_content: param('utm_content'),
+    gclid: param('gclid'),
+    fbclid: param('fbclid'),
+    referrer: document.referrer || '',
+    landing_page: window.location.href,
+  };
+}
+
+function bindForm({ form, nameInput, phoneInput, emailInput, courseInput, locationInput, submitBtn, labelEl, busyText, errorBox }) {
+  const idleText = labelEl?.textContent || '';
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     let firstInvalid = null;
     for (const el of form.elements) {
@@ -249,15 +280,60 @@ function bindForm({ form, nameInput, courseInput, submitBtn, labelEl, busyText, 
       return;
     }
 
+    if (errorBox) {
+      errorBox.textContent = '';
+      errorBox.classList.add('hidden');
+    }
     if (submitBtn) submitBtn.disabled = true;
     if (labelEl) labelEl.textContent = busyText;
 
-    setTimeout(() => {
-      form.style.display = 'none';
-      successBox?.classList.add('active');
-      const firstName = (nameInput?.value.trim() || '').split(' ')[0] || 'there';
-      if (successText) successText.textContent = messageFn(firstName, courseInput?.value || '');
-    }, 500);
+    const fullName = nameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const programme = courseInput?.value.trim() || '';
+    const location = locationInput?.value.trim() || '';
+    const phone = normalizePhone(phoneInput?.value || '');
+
+    const payload = {
+      version: 1,
+      data: {
+        full_name: fullName,
+        ...(email ? { email } : {}),
+        ph_no: phone,
+        location,
+        programme,
+      },
+      attribution: getAttribution(),
+    };
+
+    try {
+      const response = await fetch(FORM_PROXY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success === false) {
+        throw new Error(result?.message || result?.error || 'Unable to submit your enquiry right now.');
+      }
+
+      const firstName = fullName.split(/\s+/)[0] || '';
+      try {
+        sessionStorage.setItem('iihm_thankyou', JSON.stringify({ name: firstName, course: programme }));
+      } catch {}
+
+      window.location.href = 'thank-you.html';
+    } catch (err) {
+      if (errorBox) {
+        errorBox.textContent = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
+        errorBox.classList.remove('hidden');
+      }
+      if (submitBtn) submitBtn.disabled = false;
+      if (labelEl && idleText) labelEl.textContent = idleText;
+    }
   });
 }
 
@@ -265,23 +341,25 @@ const heroSubmitBtn = document.getElementById('hero-submit-btn');
 bindForm({
   form: document.getElementById('hero-admission-form'),
   nameInput: document.getElementById('hero-name'),
+  phoneInput: document.getElementById('hero-phone'),
+  emailInput: document.getElementById('hero-email'),
   courseInput: document.querySelector('.hero-course'),
+  locationInput: document.getElementById('hero-location'),
   submitBtn: heroSubmitBtn,
   labelEl: heroSubmitBtn?.querySelector('span'),
   busyText: 'Submitting...',
-  successBox: document.getElementById('hero-form-success'),
-  successText: document.getElementById('hero-success-text'),
-  messageFn: (name, course) => `Thank you, ${name}! Our Admissions Dean will call you with details and syllabus for ${course} shortly.`,
+  errorBox: document.getElementById('hero-submit-error'),
 });
 
 bindForm({
   form: portalForm,
   nameInput: document.getElementById('modal-name'),
+  phoneInput: document.getElementById('modal-phone'),
+  emailInput: document.getElementById('modal-email'),
   courseInput: modalCourseSelect,
+  locationInput: document.getElementById('modal-location'),
   submitBtn: modalSubmitBtn,
   labelEl: modalSubmitBtn,
   busyText: 'Sending Application...',
-  successBox: modalSuccessState,
-  successText: document.getElementById('modal-success-text'),
-  messageFn: (name, course) => `Thanks, ${name}! We have received your application for ${course}. Our admissions office will get in touch shortly.`,
+  errorBox: modalSubmitError,
 });
