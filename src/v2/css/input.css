@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../../../index.html";
+@source "../../../hotel-management.html";
 @source "../../../thank-you.html";
 @source "../js/main.js";
 
@@ -98,6 +99,28 @@
 
   .marquee-track {
     animation: marquee 38s linear infinite;
+  }
+
+  .cta-flip-scene {
+    perspective: 900px;
+  }
+
+  .cta-flip-card {
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cta-flip-card.is-flipped {
+    transform: rotateX(180deg);
+  }
+
+  .cta-flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .cta-flip-back {
+    transform: rotateX(180deg);
   }
 
   .marquee-mask:hover .marquee-track {
