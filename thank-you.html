@@ -122,6 +122,13 @@
           </div>
 
           <!-- Actions -->
+          <div id="ty-download-wrap" class="mt-6 hidden">
+            <a id="ty-download-link" href="#" download="IndianIHM-Placement-Brochure-F_compressed.pdf"
+              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand-primary to-brand-deep px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-[0_8px_22px_rgba(33,55,168,0.3)] transition hover:-translate-y-0.5">
+              Download 2025 - 26 Placement &amp; Salary Report (PDF)
+            </a>
+          </div>
+
           <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a href="tel:+919051475838"
               class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand-red to-brand-red-dark px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white shadow-[0_8px_22px_rgba(217,38,50,0.34)] transition hover:-translate-y-0.5 hover:from-[#dc2632] hover:to-[#b01824]">
@@ -157,6 +164,14 @@
         if (data?.course) {
           document.getElementById('ty-subtitle').textContent =
             `We have received your application for ${data.course}. Our Academic Counsellor will connect with you shortly with complete fee, syllabus, and scholarship details.`;
+        }
+        if (data?.downloadUrl) {
+          const wrap = document.getElementById('ty-download-wrap');
+          const link = document.getElementById('ty-download-link');
+          if (wrap && link) {
+            link.href = data.downloadUrl;
+            wrap.classList.remove('hidden');
+          }
         }
       } catch {}
     })();
