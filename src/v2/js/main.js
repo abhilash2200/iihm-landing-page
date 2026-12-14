@@ -98,9 +98,23 @@ const modalSuccessState = document.getElementById('modal-success-state');
 const modalSubmitBtn = document.getElementById('modal-submit-btn');
 
 const modalSubmitError = document.getElementById('modal-submit-error');
+let pendingDownloadUrl = '';
+
+function triggerPdfDownload(url) {
+  if (!url) return;
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.download = '';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
 
 function closeAdmissionModal() {
   closeOverlay(admissionModal);
+  pendingDownloadUrl = '';
   setTimeout(() => {
     portalForm?.reset();
     portalForm?.querySelectorAll('.user-invalid-fallback').forEach((el) => el.classList.remove('user-invalid-fallback'));
@@ -122,6 +136,7 @@ document.querySelectorAll('.open-modal-btn').forEach((btn) => {
     e.preventDefault();
     const course = btn.getAttribute('data-preset') || '';
     const title = btn.getAttribute('data-modal-title') || btn.textContent.trim();
+    pendingDownloadUrl = btn.getAttribute('data-download-url') || '';
     if (modalCourseSelect) {
       modalCourseSelect.value = course;
       modalCourseSelect.classList.remove('user-invalid-fallback');
@@ -132,6 +147,25 @@ document.querySelectorAll('.open-modal-btn').forEach((btn) => {
     openOverlay(admissionModal, document.getElementById('modal-name'));
   });
 });
+
+// 3b. Mobile Flipping CTA Card (flips every 2 seconds)
+const mobileFlipCta = document.getElementById('mobile-flip-cta');
+if (mobileFlipCta && !reducedMotion) {
+  const frontFace = mobileFlipCta.querySelector('[data-flip-face="front"]');
+  const backFace = mobileFlipCta.querySelector('[data-flip-face="back"]');
+  const syncFlipFaces = (flipped) => {
+    frontFace?.classList.toggle('pointer-events-none', flipped);
+    backFace?.classList.toggle('pointer-events-none', !flipped);
+    frontFace?.setAttribute('aria-hidden', String(flipped));
+    backFace?.setAttribute('aria-hidden', String(!flipped));
+  };
+  syncFlipFaces(false);
+  setInterval(() => {
+    if (admissionModal?.classList.contains('active')) return;
+    const flipped = mobileFlipCta.classList.toggle('is-flipped');
+    syncFlipFaces(flipped);
+  }, 2000);
+}
 
 document.getElementById('modal-bg-close')?.addEventListener('click', closeAdmissionModal);
 document.getElementById('modal-x-close')?.addEventListener('click', closeAdmissionModal);
@@ -266,7 +300,7 @@ function getAttribution() {
   };
 }
 
-function bindForm({ form, nameInput, phoneInput, emailInput, courseInput, locationInput, submitBtn, labelEl, busyText, errorBox }) {
+function bindForm({ form, nameInput, phoneInput, emailInput, courseInput, locationInput, submitBtn, labelEl, busyText, errorBox, shouldDownload }) {
   const idleText = labelEl?.textContent || '';
 
   form?.addEventListener('submit', async (e) => {
@@ -327,6 +361,16 @@ function bindForm({ form, nameInput, phoneInput, emailInput, courseInput, locati
         sessionStorage.setItem('iihm_thankyou', JSON.stringify({ name: firstName, course: programme }));
       } catch {}
 
+      if (shouldDownload && pendingDownloadUrl) {
+        const downloadUrl = pendingDownloadUrl;
+        pendingDownloadUrl = '';
+        triggerPdfDownload(downloadUrl);
+        setTimeout(() => {
+          window.location.href = 'thank-you.html';
+        }, 400);
+        return;
+      }
+
       window.location.href = 'thank-you.html';
     } catch (err) {
       if (errorBox) {
@@ -364,4 +408,5 @@ bindForm({
   labelEl: modalSubmitBtn,
   busyText: 'Sending Application...',
   errorBox: modalSubmitError,
+  shouldDownload: true,
 });

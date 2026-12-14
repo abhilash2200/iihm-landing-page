@@ -1686,38 +1686,72 @@
     </div>
   </div>
 
-  <!-- Mobile Floating CTA Bar (above sticky footer bar, always sticky on mobile) -->
-  <div
-    class="fixed right-2.5 bottom-[4.35rem] left-2.5 z-95 flex md:hidden items-center justify-between gap-2.5 rounded-2xl border border-white/20 bg-gradient-to-r from-brand-deep to-brand-primary p-3 shadow-[0_10px_28px_rgba(13,24,84,0.38)] backdrop-blur-md">
-    <div class="flex min-w-0 items-center gap-2.5">
-      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/15 text-white" aria-hidden="true">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-          <path d="M6 12v5c3 3 9 3 12 0v-5" />
-        </svg>
-      </span>
-      <div class="min-w-0">
-        <div class="truncate text-[12px] font-extrabold uppercase tracking-wide text-white leading-tight">BHM &bull; MHM &bull; Diploma</div>
-        <div class="truncate text-[10px] font-semibold uppercase tracking-wider text-white/85 leading-tight">Admissions Open 2026</div>
+  <!-- Mobile Floating Flipping CTA Bar (flips every 2s, above sticky footer bar) -->
+  <div class="cta-flip-scene fixed right-2.5 bottom-[4.35rem] left-2.5 z-95 md:hidden">
+    <div id="mobile-flip-cta" class="cta-flip-card relative h-[66px] w-full">
+      <!-- Front Face: Admissions Open -->
+      <div data-flip-face="front"
+        class="cta-flip-face absolute inset-0 flex items-center justify-between gap-2.5 rounded-2xl border border-white/20 bg-gradient-to-r from-brand-deep to-brand-primary p-3 shadow-[0_10px_28px_rgba(13,24,84,0.38)] backdrop-blur-md">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/15 text-white" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="truncate text-[12px] font-extrabold uppercase tracking-wide text-white leading-tight">BHM &bull; MHM &bull; Diploma</div>
+            <div class="truncate text-[10px] font-semibold uppercase tracking-wider text-white/85 leading-tight">Admissions Open 2026</div>
+          </div>
+        </div>
+        <button type="button" data-preset="Bachelor in Hospitality Management" data-modal-title="Apply for Admission"
+          class="open-modal-btn inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-br from-brand-red to-brand-red-dark px-3.5 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_6px_16px_rgba(217,38,50,0.4)]">
+          <span>Apply Now</span>
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Back Face: Placement & Salary Report -->
+      <div data-flip-face="back" aria-hidden="true"
+        class="cta-flip-face cta-flip-back pointer-events-none absolute inset-0 flex items-center justify-between gap-2 rounded-2xl border border-white/25 bg-gradient-to-r from-brand-red to-brand-red-dark p-3 shadow-[0_10px_28px_rgba(217,38,50,0.42)] backdrop-blur-md">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/30 bg-white/15 text-white" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6" />
+              <path d="M12 18v-6" />
+              <path d="m9 15 3 3 3-3" />
+            </svg>
+          </span>
+          <div class="min-w-0 text-[10.5px] font-extrabold leading-[1.25] text-white">
+            Download 2025 - 26<br>Placement &amp; Salary Report
+          </div>
+        </div>
+        <button type="button" data-preset="Bachelor in Hospitality Management"
+          data-modal-title="Download Placement &amp; Salary Report"
+          data-download-url="https://indianihm.com/wp-content/uploads/2026/06/IndianIHM-Placement-Brochure-F_compressed.pdf"
+          class="open-modal-btn inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-red shadow-[0_6px_16px_rgba(166,22,34,0.3)] transition hover:bg-brand-red-soft whitespace-nowrap">
+          <svg class="h-3.5 w-3.5 shrink-0 text-brand-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download PDF</span>
+        </button>
       </div>
     </div>
-    <button type="button" data-preset="Bachelor in Hospitality Management" data-modal-title="Apply for Admission"
-      class="open-modal-btn inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-br from-brand-red to-brand-red-dark px-3.5 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-[0_6px_16px_rgba(217,38,50,0.4)]">
-      <span>Apply Now</span>
-      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m9 18 6-6-6-6" />
-      </svg>
-    </button>
   </div>
 
   <!-- Mobile Side Sticky Tabs (always sticky on mobile) -->
   <div class="fixed right-0 top-[44%] z-95 flex -translate-y-1/2 flex-col gap-2 md:hidden">
     <button type="button" data-preset="Bachelor in Hospitality Management" data-modal-title="Get Fee Structure"
-      class="open-modal-btn rounded-l-xl bg-gradient-to-b from-brand-red to-brand-red-dark px-3 py-3 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(217,38,50,0.35)] [writing-mode:vertical-rl] rotate-90">
+      class="open-modal-btn rounded-l-xl bg-gradient-to-b from-brand-red to-brand-red-dark px-3 py-3 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(217,38,50,0.35)] [writing-mode:vertical-rl] rotate-0">
       Get Fee Structure
     </button>
     <button type="button" data-preset="Bachelor in Hospitality Management" data-modal-title="Download Brochure"
-      class="open-modal-btn rounded-l-xl bg-gradient-to-b from-brand-primary to-brand-deep px-3 py-3 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(19,33,110,0.35)] [writing-mode:vertical-rl] rotate-90">
+      class="open-modal-btn rounded-l-xl bg-gradient-to-b from-brand-primary to-brand-deep px-3 py-3 text-[11px] font-bold tracking-wide text-white shadow-[0_6px_18px_rgba(19,33,110,0.35)] [writing-mode:vertical-rl] rotate-0">
       Download Brochure
     </button>
   </div>
@@ -1732,13 +1766,6 @@
       </svg>
       <span>WhatsApp</span>
     </a>
-    <a href="tel:+919051475838"
-      class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink-soft transition-colors hover:bg-surface">
-      <svg class="h-5 w-5 shrink-0 text-brand-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
-      </svg>
-      <span>Call Now</span>
-    </a>
     <button type="button" data-preset="Bachelor in Hospitality Management"
       class="open-modal-btn flex flex-col items-center justify-center gap-1 bg-gradient-to-br from-brand-red to-brand-red-dark py-2.5 text-[10px] font-bold uppercase tracking-wide text-white transition hover:from-[#dc2632] hover:to-[#b01824]">
       <svg class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1746,6 +1773,14 @@
       </svg>
       <span>Apply Now</span>
     </button>
+    <a href="tel:+919051475838"
+      class="flex flex-col items-center justify-center gap-1 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink-soft transition-colors hover:bg-surface">
+      <svg class="h-5 w-5 shrink-0 text-brand-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+      </svg>
+      <span>Call Now</span>
+    </a>
+
   </div>
 
   <!-- ========================================================================
