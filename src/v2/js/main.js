@@ -188,7 +188,9 @@ videoModalClose?.addEventListener('click', closeVideoModal);
 
 const mobileMenu = document.getElementById('mobile-menu');
 const closeMenuBtn = document.getElementById('close-menu-btn');
-document.getElementById('open-menu-btn')?.addEventListener('click', () => openOverlay(mobileMenu, closeMenuBtn));
+document.querySelectorAll('#open-menu-btn, .open-menu-btn').forEach((btn) => {
+  btn.addEventListener('click', () => openOverlay(mobileMenu, closeMenuBtn));
+});
 closeMenuBtn?.addEventListener('click', () => closeOverlay(mobileMenu));
 document.querySelectorAll('.mobile-nav-link').forEach((link) => {
   link.addEventListener('click', () => closeOverlay(mobileMenu));
