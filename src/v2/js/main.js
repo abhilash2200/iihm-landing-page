@@ -104,9 +104,8 @@ function triggerPdfDownload(url) {
   if (!url) return;
   const link = document.createElement('a');
   link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.download = '';
+  link.download = url.split('/').pop() || 'IndianIHM-Placement-Brochure-F_compressed.pdf';
+  link.style.display = 'none';
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -357,17 +356,17 @@ function bindForm({ form, nameInput, phoneInput, emailInput, courseInput, locati
       }
 
       const firstName = fullName.split(/\s+/)[0] || '';
+      const downloadUrl = shouldDownload && pendingDownloadUrl ? pendingDownloadUrl : '';
       try {
-        sessionStorage.setItem('iihm_thankyou', JSON.stringify({ name: firstName, course: programme }));
+        sessionStorage.setItem('iihm_thankyou', JSON.stringify({ name: firstName, course: programme, downloadUrl }));
       } catch {}
 
-      if (shouldDownload && pendingDownloadUrl) {
-        const downloadUrl = pendingDownloadUrl;
+      if (downloadUrl) {
         pendingDownloadUrl = '';
         triggerPdfDownload(downloadUrl);
         setTimeout(() => {
           window.location.href = 'thank-you.html';
-        }, 400);
+        }, 600);
         return;
       }
 
